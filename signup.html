@@ -623,7 +623,7 @@ const EN = {
   'e.country': 'Please choose your country.', 'e.city': 'Please add your city.', 'e.visit': 'Please choose how families visit.',
   'e.tt': 'Please check the link to your timetable.', 'e.ttEmpty': 'Please add a link to your class timetable.',
   'loc.pre': 'Location {n}: ', 'loc.n': 'Location {n}', 'loc.t': 'Location', 'loc.rm': 'Remove', 'loc.rmVh': ' this location',
-  'country.l': 'Country', 'country.ph': 'Select country', 'country.AE': 'United Arab Emirates',
+  'country.l': 'Country', 'country.ph': 'Select country', 'country.AE': 'United Arab Emirates', 'country.SA': 'Saudi Arabia', 'country.QA': 'Qatar', 'country.KW': 'Kuwait', 'country.BH': 'Bahrain', 'country.OM': 'Oman',
   'city.l': 'City', 'city.ph': 'e.g. Dubai, Doha or Riyadh', 'area.l': 'Area', 'area.ph': 'e.g. Jumeirah or West Bay', 'opt': '(optional)', 'opt.sp': ' (optional)',
   'addr.l': 'Address', 'addr.ph': 'e.g. Shop 4, Al Wasl Road', 'hours.l': 'Opening Hours', 'hours.ph': 'e.g. Mon–Fri 9:00–18:00',
   'visit.l': 'How do families visit?', 'visit.fixed': 'Fixed classes', 'visit.open': 'Open play, drop in any time',
@@ -698,7 +698,7 @@ const AR = {
   // Step 3
   'branch.t': 'لديك أكثر من فرع؟', 'branch.d': 'لكل فرع عنوانه وساعات عمله وجدول حصصه، وحساب واحد يشملها جميعاً.', 'branch.add': '+ أضف موقعاً آخر',
   'loc.pre': 'الموقع {n}: ', 'loc.n': 'الموقع {n}', 'loc.t': 'الموقع', 'loc.rm': 'إزالة', 'loc.rmVh': ' هذا الموقع',
-  'country.l': 'الدولة', 'country.ph': 'اختر الدولة', 'country.AE': 'الإمارات العربية المتحدة',
+  'country.l': 'الدولة', 'country.ph': 'اختر الدولة', 'country.AE': 'الإمارات العربية المتحدة', 'country.SA': 'المملكة العربية السعودية', 'country.QA': 'قطر', 'country.KW': 'الكويت', 'country.BH': 'البحرين', 'country.OM': 'عُمان',
   'city.l': 'المدينة', 'city.ph': 'مثلاً: دبي أو الدوحة أو الرياض', 'area.l': 'المنطقة', 'area.ph': 'مثلاً: جميرا أو الخليج الغربي',
   'addr.l': 'العنوان', 'addr.ph': 'مثلاً: محل 4، شارع الوصل', 'hours.l': 'ساعات العمل', 'hours.ph': 'مثلاً: الإثنين–الجمعة 9:00–18:00',
   'visit.l': 'كيف تزورك العائلات؟', 'visit.fixed': 'حصص بمواعيد ثابتة', 'visit.open': 'لعب حر، والحضور في أي وقت',
@@ -1051,7 +1051,7 @@ function locHTML(i) {
   <div class="loch" hidden><h3 class="lt" tabindex="-1">${tr('loc.t')}</h3>${i > 1 ? `<button type="button" class="rm" data-rm="${i}"><span data-i18n="loc.rm">${tr('loc.rm')}</span><span class="vh" data-i18n="loc.rmVh">${tr('loc.rmVh')}</span></button>` : ''}</div>
   <div class="pair">
     <div class="f" data-f="country-${i}"><label for="country-${i}"><span data-i18n="country.l">${tr('country.l')}</span><i class="req" aria-hidden="true">*</i></label>
-      <select class="inp" id="country-${i}" data-country autocomplete="country" aria-required="true"><option value="" disabled data-i18n="country.ph">${tr('country.ph')}</option><option value="AE" selected data-i18n="country.AE">${tr('country.AE')}</option></select>
+      <select class="inp" id="country-${i}" data-country autocomplete="country" aria-required="true"><option value="" disabled data-i18n="country.ph">${tr('country.ph')}</option><option value="AE" selected data-i18n="country.AE">${tr('country.AE')}</option><option value="SA" data-i18n="country.SA">${tr('country.SA')}</option><option value="QA" data-i18n="country.QA">${tr('country.QA')}</option><option value="KW" data-i18n="country.KW">${tr('country.KW')}</option><option value="BH" data-i18n="country.BH">${tr('country.BH')}</option><option value="OM" data-i18n="country.OM">${tr('country.OM')}</option></select>
       <p class="err" hidden></p></div>
     <div class="f" data-f="city-${i}"><label for="city-${i}"><span data-i18n="city.l">${tr('city.l')}</span><i class="req" aria-hidden="true">*</i></label>
       <input class="inp" id="city-${i}" data-city type="text" autocomplete="address-level2" placeholder="${tr('city.ph')}" data-i18n-ph="city.ph" aria-required="true">
