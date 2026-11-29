@@ -1222,6 +1222,7 @@ function fillStep4() {
   if (!$('#email4').value.trim() || $('#email4').value === auto4.email) { $('#email4').value = e1; auto4.email = e1; }
   const p1 = latin($('#phone').value.trim()), p4 = PH.phone4;
   if (!p4.inp.value.trim() || p4.inp.value === auto4.phone) { p4.inp.value = p1; p4.cc.value = PH.phone.cc.value; p4.sync(); if (p1) p4.check(false); auto4.phone = p4.inp.value; }
+  followCountry();
   syncWa();
   fillSummary();
 }
@@ -1411,6 +1412,19 @@ document.addEventListener('mousedown', (e) => { const l = e.target.closest && e.
 
 // ---------- Start: ?step=1|2|3|4|sent ----------
 bindPhone('phone'); bindPhone('phone4', () => { if (waSame.checked) syncWa(); }); bindPhone('wa');
+// The phone code follows the venue's country (first location): UAE +971 (also the default), Qatar +974, Saudi +966,
+// Bahrain +973, Kuwait +965, Oman +968. Only empty boxes follow it; a code the person picked, or a number typed with
+// its own +code, is never changed.
+const DIAL = { AE: '971', SA: '966', QA: '974', KW: '965', BH: '973', OM: '968' };
+const pickedCC = {};
+['phone', 'phone4', 'wa'].forEach((k) => PH[k].cc.addEventListener('change', () => { pickedCC[k] = true; }));
+function venueDial() { const c = $('#locs [data-country]'); return (c && DIAL[c.value]) || '971'; }
+function followCountry() {
+  const d = venueDial();
+  ['phone', 'phone4', 'wa'].forEach((k) => { const p = PH[k]; if (!pickedCC[k] && !p.inp.readOnly && !p.inp.value.trim() && p.cc.value !== d) { p.cc.value = d; p.sync(); } });
+  if (waSame.checked) syncWa();
+}
+$('#locs').addEventListener('change', (e) => { if (e.target.matches('[data-country]')) followCountry(); });
 if (Q.get('lang') === 'ar') setLang('ar');
 function START_OF(step) { return { 1: 's1', 2: 's2', 3: 's3', 4: 's4', 5: 'sent', sent: 'sent', done: 'sent', submitted: 'sent' }[(step || '1').toLowerCase()] || 's1'; }
 if (!OPEN) {
