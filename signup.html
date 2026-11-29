@@ -1404,6 +1404,10 @@ function setLang(l) {
   });
 }
 $('#langB').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+// Tick boxes: leaving a phone field shows its "We'll use…" line and moves the page down by a line or two. If that happens between
+// press and release, the click lands on the wrong spot and the box doesn't tick. Keeping focus where it is on press stops the jump
+// (links inside the sentence still work, and the keyboard is unchanged).
+document.addEventListener('mousedown', (e) => { const l = e.target.closest && e.target.closest('label.termsl, label.tickl'); if (l && !e.target.closest('a') && l.querySelector('input[type=checkbox]')) e.preventDefault(); });
 
 // ---------- Start: ?step=1|2|3|4|sent ----------
 bindPhone('phone'); bindPhone('phone4', () => { if (waSame.checked) syncWa(); }); bindPhone('wa');
